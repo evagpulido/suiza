@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ginebra · Guía de Viaje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lake:#173a4a;        /* azul lago profundo */
+    --lake-deep:#0f2a36;
+    --cream:#f6f1e6;       /* crema hueso */
+    --cream-2:#efe8d8;
+    --paper:#fcf9f1;
+    --brass:#a8824a;       /* latón / oro envejecido */
+    --brass-soft:#c2a472;
+    --ink:#1c2a30;
+    --muted:#6f7b7d;
+    --line:#ddd4c2;
+    --line-soft:#e8e0d0;
+    --warn-bg:#f3ecd9;
+    --warn-ink:#7c5e25;
+    --mist:#e9efee;        /* verde agua sutil */
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:0 20px 90px;}
+
+  /* ---------- HERO ---------- */
+  header{
+    position:relative;
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(168,130,74,.18), transparent 60%),
+      linear-gradient(170deg,var(--lake) 0%, var(--lake-deep) 100%);
+    color:var(--cream);
+    text-align:center;
+    padding:64px 24px 70px;
+    overflow:hidden;
+  }
+  /* concentric "dial" rings as signature */
+  header::before{
+    content:"";position:absolute;left:50%;top:42px;transform:translateX(-50%);
+    width:300px;height:300px;border-radius:50%;
+    border:1px solid rgba(194,164,114,.22);
+    box-shadow:0 0 0 28px rgba(194,164,114,.05), 0 0 0 56px rgba(194,164,114,.035);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;}
+  .compass{
+    font-family:'Inter';font-size:11px;letter-spacing:4px;text-transform:uppercase;
+    color:var(--brass-soft);font-weight:600;margin-bottom:20px;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+  }
+  .compass::before,.compass::after{content:"";height:1px;width:34px;background:rgba(194,164,114,.5);}
+  header h1{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;font-size:62px;line-height:.95;letter-spacing:-1px;
+    margin-bottom:8px;
+  }
+  header h1 .sub{display:block;font-size:20px;font-style:italic;font-weight:400;
+    letter-spacing:1px;color:var(--brass-soft);margin-top:10px;}
+  .dates{font-size:14px;letter-spacing:1.5px;text-transform:uppercase;
+    color:rgba(246,241,230,.75);margin-top:18px;}
+  .hotel{
+    display:inline-block;margin-top:24px;padding:9px 18px;
+    border:1px solid rgba(194,164,114,.4);border-radius:30px;
+    font-size:13px;letter-spacing:.5px;color:var(--cream);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:30;
+    background:rgba(252,249,241,.94);
+    backdrop-filter:saturate(160%) blur(10px);
+    -webkit-backdrop-filter:saturate(160%) blur(10px);
+    border-bottom:1px solid var(--line);
+    display:flex;gap:8px;overflow-x:auto;padding:12px 16px;
+    -ms-overflow-style:none;scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  nav a{
+    flex:0 0 auto;font-size:12px;font-weight:600;text-decoration:none;
+    letter-spacing:.3px;color:var(--lake);
+    padding:7px 14px;border-radius:30px;white-space:nowrap;
+    border:1px solid var(--line);transition:all .18s;
+  }
+  nav a:hover,nav a:active{background:var(--lake);color:var(--cream);border-color:var(--lake);}
+
+  /* ---------- ACCORDION ---------- */
+  .acc{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:4px;
+    margin:16px 0;overflow:hidden;
+    transition:box-shadow .2s;
+  }
+  .acc[open]{box-shadow:0 12px 34px -22px rgba(23,58,74,.4);}
+  .acc>summary{
+    list-style:none;cursor:pointer;padding:20px 22px;
+    display:flex;align-items:baseline;gap:14px;user-select:none;
+    position:relative;
+  }
+  .acc>summary::-webkit-details-marker{display:none;}
+  .acc>summary .num{
+    font-family:'Fraunces',serif;font-size:13px;font-weight:600;
+    color:var(--brass);letter-spacing:1px;flex:0 0 auto;
+    padding-top:3px;
+  }
+  .acc>summary .title{
+    font-family:'Fraunces',serif;font-size:21px;font-weight:500;
+    letter-spacing:-.3px;line-height:1.2;flex:1;color:var(--ink);
+  }
+  .acc>summary .title small{display:block;font-family:'Inter';font-size:12px;
+    font-weight:400;letter-spacing:.5px;color:var(--muted);margin-top:2px;
+    text-transform:uppercase;}
+  .acc>summary .chev{color:var(--brass);font-size:13px;flex:0 0 auto;
+    transition:transform .25s;align-self:center;}
+  .acc[open]>summary .chev{transform:rotate(180deg);}
+  .acc[open]>summary{border-bottom:1px solid var(--line-soft);}
+  .acc .body{padding:18px 22px 24px;}
+
+  h3{font-family:'Fraunces',serif;font-size:16px;font-weight:600;
+    margin:22px 0 8px;color:var(--lake);letter-spacing:-.2px;
+    display:flex;align-items:center;gap:9px;}
+  h3:first-child{margin-top:4px;}
+  h3::before{content:"";width:18px;height:1px;background:var(--brass);flex:0 0 auto;}
+  p{margin:9px 0;}
+  .muted{color:var(--muted);font-size:14.5px;}
+  .lead{font-family:'Fraunces',serif;font-style:italic;font-size:17px;
+    color:var(--muted);margin:2px 0 14px;line-height:1.5;}
+
+  ul{margin:8px 0;padding:0;list-style:none;}
+  ul li{padding:6px 0 6px 22px;position:relative;font-size:15px;}
+  ul li::before{content:"";position:absolute;left:3px;top:15px;
+    width:5px;height:5px;border-radius:50%;background:var(--brass);}
+  strong{font-weight:600;color:var(--ink);}
+
+  .pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.5px;
+    text-transform:uppercase;padding:3px 10px;border-radius:30px;
+    background:var(--mist);color:var(--lake);margin-left:4px;
+    vertical-align:middle;}
+
+  .warn{background:var(--warn-bg);border-left:2px solid var(--brass);
+    color:var(--warn-ink);border-radius:0 4px 4px 0;padding:13px 16px;
+    font-size:14px;margin:16px 0;line-height:1.55;}
+  .warn strong{color:var(--warn-ink);}
+
+  /* ---------- TIMELINE (clock dial motif) ---------- */
+  .tl{margin:8px 0 2px;}
+  .tl .item{display:flex;gap:0;}
+  .tl .time{flex:0 0 56px;text-align:right;padding:11px 14px 0 0;}
+  .tl .time span{font-family:'Fraunces',serif;font-weight:600;font-size:15px;
+    color:var(--lake);letter-spacing:.3px;}
+  .tl .rail{flex:0 0 16px;display:flex;flex-direction:column;align-items:center;}
+  .tl .tick{width:13px;height:13px;border-radius:50%;
+    border:2px solid var(--brass);background:var(--paper);
+    margin-top:14px;flex:0 0 auto;position:relative;}
+  .tl .tick::after{content:"";position:absolute;inset:3px;border-radius:50%;
+    background:var(--brass);}
+  .tl .line{width:1px;flex:1;background:var(--line);margin:3px 0;}
+  .tl .item:last-child .line{display:none;}
+  .tl .content{flex:1;padding:8px 0 18px 16px;}
+  .tl .content .t{font-weight:600;font-size:15.5px;color:var(--ink);}
+  .tl .content .d{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.55;}
+
+  /* ---------- CARDS ---------- */
+  .card{border:1px solid var(--line);border-radius:4px;
+    padding:15px 17px;margin:11px 0;background:var(--paper);
+    transition:border-color .2s;}
+  .card:hover{border-color:var(--brass-soft);}
+  .card .name{font-family:'Fraunces',serif;font-weight:600;font-size:17px;
+    color:var(--ink);letter-spacing:-.2px;}
+  .card .meta{font-size:12px;letter-spacing:.5px;text-transform:uppercase;
+    color:var(--brass);font-weight:600;margin:5px 0 7px;}
+  .card .desc{font-size:14.5px;color:var(--muted);line-height:1.55;}
+
+  .hr-cat{font-family:'Fraunces',serif;font-size:14px;font-weight:600;
+    letter-spacing:.3px;color:var(--ink);margin:22px 0 2px;
+    padding-bottom:6px;border-bottom:1px solid var(--line-soft);}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;}
+  table td{padding:9px 4px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+  table td:first-child{font-weight:600;width:40%;color:var(--ink);}
+  table td:last-child{color:var(--muted);}
+
+  footer{text-align:center;padding:40px 18px 0;margin-top:24px;}
+  footer .seal{font-family:'Fraunces',serif;font-style:italic;font-size:22px;
+    color:var(--lake);margin-bottom:6px;}
+  footer .fine{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+  footer .rule{width:40px;height:1px;background:var(--brass);margin:18px auto 0;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-inner">
+    <div class="compass">Lac Léman · Suisse</div>
+    <h1>Ginebra<span class="sub">un fin de semana</span></h1>
+    <div class="dates">20 — 22 junio 2026</div>
+    <div class="hotel">Hotel Ruby Claire · Rue du Rhône 46</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#historia">Historia</a>
+  <a href="#ver">Qué ver</a>
+  <a href="#comer">Comer</a>
+  <a href="#viernes">Viernes</a>
+  <a href="#sabado">Sábado</a>
+  <a href="#domingo">Domingo</a>
+  <a href="#transporte">Transporte</a>
+  <a href="#horarios">Horarios</a>
+  <a href="#consejos">Consejos</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- HISTORIA -->
+  <details class="acc" id="historia">
+    <summary><span class="num">I</span><span class="title">Ginebra en contexto<small>Historia y curiosidades</small></span><span class="chev">▾</span></summary>
+    <div class="body">
+      <p class="lead">Para entender la ciudad antes de pisarla.</p>
+      <h3>Breve historia</h3>
+      <ul>
+        <li>Fundada por los celtas <strong>alóbroges</strong>. Julio César ya la menciona en el 58 a.C. como <em>Genava</em>.</li>
+        <li>Conquistada por Roma en el 121 a.C., paso comercial clave entre el lago y los Alpes.</li>
+        <li>Siglo XVI: <strong>Juan Calvino</strong> la convierte en el centro mundial del protestantismo. La apodan «la Roma Protestante».</li>
+        <li><strong>1602 · L'Escalade:</strong> los saboyanos intentan tomarla de noche escalando las murallas. Los ginebrinos los rechazan. Sigue siendo la mayor fiesta local (12 dic).</li>
+        <li><strong>1815:</strong> se une a Suiza como cantón nº 22.</li>
+        <li><strong>1864:</strong> Henri Dunant funda aquí la <strong>Cruz Roja Internacional</strong>.</li>
+        <li><strong>1919:</strong> sede de la Sociedad de Naciones, precursora de la ONU.</li>
+      </ul>
+      <h3>Curiosidades</h3>
+      <ul>
+        <li>Alberga <strong>más organizaciones internacionales que ninguna otra ciudad del mundo</strong>, sin ser capital de ningún país.</li>
+        <li>El <strong>Jet d'Eau</strong> nació en 1886 como válvula de seguridad hidráulica. Hoy lanza 500 litros/segundo a 200 km/h.</li>
+        <li>El <strong>Reloj de Flores</strong> tiene 6.500 plantas vivas y 5 m de diámetro. Se replanta 4 veces al año.</li>
+        <li>La <strong>Silla Rota</strong> frente a la ONU tiene solo 3 patas: por las víctimas de las minas antipersona.</li>
+        <li>El <strong>40 % de la población es extranjera</strong> — más de 180 nacionalidades.</li>
+        <li>El alcalde actual es español, <strong>Alfonso Gómez Cruz</strong>, de origen gallego.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- QUÉ VER -->
+  <details class="acc" id="ver">
+    <summary><span class="num">II</span><span class="title">Imprescindibles<small>Qué ver</small></span><span class="chev">▾</span></summary>
+    <div class="body">
+      <div class="card"><div class="name">Jet d'Eau</div><div class="meta">Gratis · 15 min a pie</div><div class="desc">El símbolo de la ciudad: 140 m de altura, visible desde el avión. Se ilumina de noche. Si te acercas mucho, te mojas.</div></div>
+      <div class="card"><div class="name">Casco Antiguo · Vieille Ville</div><div class="meta">Gratis · 10 min a pie</div><div class="desc">El mayor casco histórico de Suiza. Calles empedradas, galerías y anticuarios. La colina donde nació Ginebra.</div></div>
+      <div class="card"><div class="name">Catedral de San Pedro</div><div class="meta">Nave gratis · Torre 7 CHF</div><div class="desc">Siglo XII. Calvino predicó aquí. La torre (157 escalones) regala vistas de 360° al lago y los Alpes. En el subsuelo, el mayor yacimiento arqueológico subterráneo de Europa.</div></div>
+      <div class="card"><div class="name">Plaza Bourg-de-Four</div><div class="meta">Gratis</div><div class="desc">La plaza más antigua de Ginebra, de época romana. Terrazas, cafés y ambiente local. Fuente del siglo XVIII.</div></div>
+      <div class="card"><div class="name">Jardín Inglés y Reloj de Flores</div><div class="meta">Gratis</div><div class="desc">A orillas del lago. El reloj floral homenajea la tradición relojera suiza.</div></div>
+      <div class="card"><div class="name">Muro de la Reforma</div><div class="meta">Gratis · Parc des Bastions</div><div class="desc">Monumento a Calvino y los reformadores, sobre las murallas medievales. Hay un tablero de ajedrez gigante con piezas del tamaño de una persona.</div></div>
+      <div class="card"><div class="name">Museo de la Cruz Roja</div><div class="meta">~15 CHF · Abre domingos</div><div class="desc">Uno de los museos más emotivos de Europa. La Cruz Roja nació aquí en 1864. Junto a la Plaza de las Naciones y la Silla Rota.</div></div>
+      <div class="card"><div class="name">Bains des Pâquis</div><div class="meta">2 CHF</div><div class="desc">La «playa urbana» en el lago (balneario de 1872). Ambiente muy local, baño posible en junio. Donde van los ginebrinos de verdad.</div></div>
+    </div>
+  </details>
+
+  <!-- COMER -->
+  <details class="acc" id="comer">
+    <summary><span class="num">III</span><span class="title">A la mesa<small>Dónde comer y cenar</small></span><span class="chev">▾</span></summary>
+    <div class="body">
+      <h3>Platos típicos que probar</h3>
+      <ul>
+        <li><strong>Fondue moitié-moitié:</strong> mitad Gruyère, mitad Vacherin. Se moja pan, pepinillos y patatas.</li>
+        <li><strong>Raclette:</strong> queso derretido en tabla, con patatas y charcutería.</li>
+        <li><strong>Rösti:</strong> tortilla de patata gratinada con queso.</li>
+        <li><strong>Filets de perche:</strong> pescado del lago Lemán a la sartén con mantequilla.</li>
+        <li><strong>Chocolate suizo artesanal:</strong> Läderach, Favarger.</li>
+      </ul>
+
+      <div class="hr-cat">Fondue y raclette</div>
+      <div class="card"><div class="name">Auberge de Savièse</div><div class="meta">Barrio Pâquis · Reservar</div><div class="desc">+50 años de historia, el personal habla español. Fondue moitié-moitié 28 CHF/persona; la <em>bourguignonne</em> de carne es la más valorada.</div></div>
+      <div class="card"><div class="name">Au Petit Chalet</div><div class="meta">Cerca de Cornavin · 30–40 CHF</div><div class="desc">Ambiente de cabaña alpina. Raclette, rösti, fondue. Muy local.</div></div>
+
+      <div class="hr-cat">Carnes y cocina francesa</div>
+      <div class="card"><div class="name">Le Relais de l'Entrecôte</div><div class="meta">Centro · ~35 CHF · Sin reservas</div><div class="desc">Menú único: entrecot + patatas con salsa secreta. Hay cola, llegar antes de abrir. Ideal para cenar.</div></div>
+      <div class="card"><div class="name">La Cantine des Commerçants</div><div class="meta">Guía Michelin</div><div class="desc">Cocina franco-suiza de nivel. Menú mediodía 8 + 21 CHF (¡ganga!); menú noche 48 CHF.</div></div>
+
+      <div class="hr-cat">Económico y local</div>
+      <div class="card"><div class="name">Chez Ma Cousine</div><div class="meta">Place Bourg-de-Four · ~15 CHF</div><div class="desc">El favorito de los locales. Medio pollo con patatas y salsa, ración enorme. Llegar pronto.</div></div>
+
+      <div class="hr-cat">Chocolates</div>
+      <div class="card"><div class="name">Läderach</div><div class="meta">Rue du Rhône · Cerrado domingos</div><div class="desc">La mejor chocolatería para llevar de regalo. Está bajo el hotel.</div></div>
+
+      <div class="warn"><strong>El consejo de oro —</strong> el menú del mediodía es el gran secreto de Ginebra. Incluso restaurantes de nivel tienen menús fijos (20–30 CHF) que de noche costarían el doble. Comed fuerte al mediodía.</div>
+    </div>
+  </details>
+
+  <!-- VIERNES -->
+  <details class="acc" id="viernes" open>
+    <summary><span class="num">Vie</span><span class="title">Llegada<small>Viernes 20 de junio</small></span><span class="chev">▾</span></summary>
+    <div class="body">
+      <div class="tl">
+        <div class="item"><div class="time"><span>18:00</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Aeropuerto → Hotel</div><div class="d">Tren o taxi (ver Transporte). Check-in y recoger la tarjeta de transporte.</div></div></div>
+        <div class="item"><div class="time"><span>19:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Paseo Rue du Rhône → Jet d'Eau</div><div class="d">La calle del hotel baja hacia el lago (15 min). La fuente se ilumina al anochecer: primera foto imprescindible.</div></div></div>
+        <div class="item"><div class="time"><span>21:00</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Cena · Au Petit Chalet <span class="pill">reservar</span></div><div class="d">Raclette, rösti y cocina alpina. Alternativa: Le Relais de l'Entrecôte.</div></div></div>
+        <div class="item"><div class="time"><span>23:00</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Copa en la azotea del Ruby Claire</div><div class="d">Bar 24h, dos terrazas con vistas. Sin moverse del hotel.</div></div></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- SÁBADO -->
+  <details class="acc" id="sabado">
+    <summary><span class="num">Sáb</span><span class="title">El día grande<small>Sábado 21 de junio</small></span><span class="chev">▾</span></summary>
+    <div class="body">
+      <div class="tl">
+        <div class="item"><div class="time"><span>08:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Desayuno buffet</div><div class="d">En el hotel, hasta las 11h. De los mejor valorados de la ciudad.</div></div></div>
+        <div class="item"><div class="time"><span>10:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Salida a pie a Place Bel-Air</div><div class="d">5 min. Llegar 5–10 min antes del tour.</div></div></div>
+        <div class="item"><div class="time"><span>11:00</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Free Tour «En el corazón de Ginebra»</div><div class="d">Encuentro: Tour de l'Île / Pont de l'Île, Place Bel-Air. 2–2,5h. Propina al guía al final (10–15 CHF/persona, en efectivo).</div></div></div>
+        <div class="item"><div class="time"><span>13:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Comida · Fondue en Auberge de Savièse <span class="pill">reservar</span></div><div class="d">Barrio Pâquis. Llevar efectivo en francos. Sábado al mediodía es su momento de más demanda.</div></div></div>
+        <div class="item"><div class="time"><span>15:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Lago, Jardín Inglés y Reloj de Flores</div><div class="d">Puente del Mont Blanc: en días despejados se ven los Alpes. Paseo por la orilla.</div></div></div>
+        <div class="item"><div class="time"><span>16:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Subida a la torre de la Catedral</div><div class="d">157 escalones, 7 CHF. El acceso a la torre cierra a las 17:30. Vistas de 360°.</div></div></div>
+        <div class="item"><div class="time"><span>18:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Bains des Pâquis al atardecer</div><div class="d">Ambiente local junto al lago. Entrada 2 CHF.</div></div></div>
+        <div class="item"><div class="time"><span>20:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Cena ligera</div><div class="d">Terrazas de la Plaza Bourg-de-Four o bar del hotel.</div></div></div>
+      </div>
+      <div class="warn"><strong>Compras hoy —</strong> el domingo cierran las tiendas. Chocolates (Läderach, bajo el hotel) y souvenirs: hacedlos hoy sábado.</div>
+    </div>
+  </details>
+
+  <!-- DOMINGO -->
+  <details class="acc" id="domingo">
+    <summary><span class="num">Dom</span><span class="title">Cultura y regreso<small>Domingo 22 de junio</small></span><span class="chev">▾</span></summary>
+    <div class="body">
+      <div class="tl">
+        <div class="item"><div class="time"><span>09:00</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Desayuno tranquilo</div><div class="d">Sin prisas: el vuelo es a las 19:55.</div></div></div>
+        <div class="item"><div class="time"><span>09:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Check-out + maletas en consigna</div><div class="d">El hotel guarda el equipaje para disfrutar el día sin cargar.</div></div></div>
+        <div class="item"><div class="time"><span>10:30</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Museo de la Cruz Roja + Plaza de las Naciones</div><div class="d">Tranvía 15 desde el centro (gratis). El museo abre domingos. Ver la Silla Rota y la fachada de la ONU desde fuera.</div></div></div>
+        <div class="item"><div class="time"><span>13:00</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Comida con menú del día</div><div class="d">Barrio de Carouge: ambiente bohemio mediterráneo, bistrós con encanto y precios más ajustados.</div></div></div>
+        <div class="item"><div class="time"><span>15:00</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Paseo final por el casco antiguo y el lago</div><div class="d">Las tiendas estarán cerradas, pero el paseo y las terrazas funcionan.</div></div></div>
+        <div class="item"><div class="time"><span>16:00</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Recoger maletas → aeropuerto</div><div class="d">A pie a Gare Cornavin (10 min). Tren directo: 6 min al aeropuerto. Sale cada 10–15 min.</div></div></div>
+        <div class="item"><div class="time"><span>19:55</span></div><div class="rail"><div class="tick"></div><div class="line"></div></div>
+          <div class="content"><div class="t">Vuelo de regreso ✈</div><div class="d">Bon voyage.</div></div></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- TRANSPORTE -->
+  <details class="acc" id="transporte">
+    <summary><span class="num">IV</span><span class="title">Cómo moverse<small>Aeropuerto ↔ hotel</small></span><span class="chev">▾</span></summary>
+    <div class="body">
+      <h3>Tren · recomendado, gratis</h3>
+      <ul>
+        <li>Seguir carteles «Gare / Train» dentro del aeropuerto, sin salir al exterior.</li>
+        <li>Tren directo SBB hasta Gare Cornavin: 6–7 min. Sale cada 10–15 min.</li>
+        <li>Desde Cornavin: 10–12 min a pie por Rue du Mont-Blanc, o tranvía 12/15 (2 paradas).</li>
+        <li>Total: ~25 min. Coste: <strong>0 €</strong> con la tarjeta del hotel.</li>
+      </ul>
+      <h3>Taxi</h3>
+      <ul>
+        <li>Parada a la salida del hall de llegadas.</li>
+        <li>15–20 min directo a la puerta del hotel.</li>
+        <li>~40 CHF (≈38 €). Sin reserva previa. Recomendado con maleta grande.</li>
+      </ul>
+      <div class="warn"><strong>Geneva Transport Card —</strong> pedirla al hotel <strong>antes</strong> del viaje por email. Es digital, va en el móvil, personal e intransferible. Cubre todo el transporte urbano gratis durante la estancia. La máquina física del aeropuerto ya no existe.</div>
+    </div>
+  </details>
+
+  <!-- HORARIOS -->
+  <details class="acc" id="horarios">
+    <summary><span class="num">V</span><span class="title">Horarios clave<small>Para no llevarse sorpresas</small></span><span class="chev">▾</span></summary>
+    <div class="body">
+      <h3>Comercios y tiendas</h3>
+      <table>
+        <tr><td>Lunes a viernes</td><td>9:00 – 18:30/19:00 (jueves hasta 21:00)</td></tr>
+        <tr><td>Sábado</td><td>9:00 – 17:00</td></tr>
+        <tr><td>Domingo</td><td>Cerrado (salvo estación Cornavin y aeropuerto)</td></tr>
+      </table>
+      <h3>Restaurantes</h3>
+      <table>
+        <tr><td>Almuerzo</td><td>12:00 – 14:00</td></tr>
+        <tr><td>Cena</td><td>19:00 – 21:00</td></tr>
+        <tr><td>Entre horas</td><td>Cocinas cerradas 14:00 – 19:00 (solo cafés/terrazas)</td></tr>
+      </table>
+      <h3>Catedral de San Pedro</h3>
+      <table>
+        <tr><td>Nave (gratis)</td><td>Lun–sáb 9:30–18:00 · Dom 12:00–18:00</td></tr>
+        <tr><td>Torre (7 CHF)</td><td>Mismo horario · cierra acceso 30 min antes</td></tr>
+      </table>
+      <h3>Museo de la Cruz Roja</h3>
+      <table>
+        <tr><td>Horario</td><td>10:00 – 17:00 (abre domingos)</td></tr>
+        <tr><td>Cierra</td><td>Lunes</td></tr>
+      </table>
+      <p class="muted" style="margin-top:14px;">La mayoría de museos cierran los lunes (no os afecta). El Jet d'Eau, plazas, lago, Reloj de Flores y Muro de la Reforma son de acceso libre los tres días.</p>
+    </div>
+  </details>
+
+  <!-- CONSEJOS -->
+  <details class="acc" id="consejos">
+    <summary><span class="num">VI</span><span class="title">Consejos esenciales<small>Lo que conviene saber</small></span><span class="chev">▾</span></summary>
+    <div class="body">
+      <ul>
+        <li><strong>Tarjeta de transporte:</strong> pedirla al hotel por email antes de viajar. Digital, en el móvil.</li>
+        <li><strong>Dinero:</strong> francos suizos (CHF ≈ 1 €). Se paga con tarjeta casi en todo, pero llevad efectivo para la fondue, el free tour y mercados.</li>
+        <li><strong>Compras = sábado.</strong> El domingo cierra casi todo.</li>
+        <li><strong>Comer bien sin arruinarse:</strong> menú del mediodía. Evitad cenar en los sitios turísticos del lago.</li>
+        <li><strong>Reservas imprescindibles:</strong> Auberge de Savièse (fondue del sábado) y Au Petit Chalet (viernes).</li>
+        <li><strong>Jet d'Eau:</strong> si os acercáis mucho, os mojáis. Mejor verlo de noche desde el Puente del Mont Blanc.</li>
+        <li><strong>Clima en junio:</strong> 18–26 °C de día, refresca de noche. Chaqueta ligera y paraguas pequeño.</li>
+        <li><strong>Emergencias:</strong> sanitario 144 · policía 117. Llevad la Tarjeta Sanitaria Europea (válida en Suiza).</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer>
+    <div class="seal">Bon voyage</div>
+    <div class="fine">Ginebra · junio 2026</div>
+    <div class="rule"></div>
+  </footer>
+
+</div>
+</body>
+</html>
